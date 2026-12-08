@@ -12,7 +12,7 @@ Sitio corporativo multipagina para CIVILTELECOM S.R.L., empresa boliviana creada
 
 El trabajo incluye cinco páginas enlazadas, diseño responsive, galerías de servicios, portafolio de proyectos, navegación accesible y el asistente de demostración Mateo. Las imágenes generadas con IA son ilustrativas y no se presentan como fotografías documentales de obras o integrantes reales de la empresa.
 
-La versión publicada es una muestra del proyecto: los datos de contacto oficiales están pendientes y el formulario prepara un resumen, pero todavía no envía solicitudes.
+La versión publicada es una muestra del proyecto: el formulario prepara un resumen y permite abrir WhatsApp para que el usuario revise y envíe su solicitud. No se envían mensajes automáticamente.
 
 ## Mi aporte técnico
 
@@ -37,7 +37,7 @@ Luego abrir `http://127.0.0.1:8000/index.html`.
 ## Datos pendientes de reemplazo
 
 - `assets/videos/video.mp4`: video hero 1920x1080 de obras civiles, fibra optica y antenas.
-- Telefono y correo: pendientes. No se publican enlaces a datos de ejemplo.
+- Canal de contacto: WhatsApp de la empresa. No se publican datos tributarios, certificados ni direcciones privadas.
 - Direccion: `La Paz, Bolivia - Direccion exacta por confirmar`.
 - Ano del proyecto Robore - San Jose de Chiquitos.
 
@@ -45,9 +45,9 @@ Los comentarios HTML marcan los puntos donde se pueden regenerar o reemplazar im
 
 ## Consultas y asistente
 
-El formulario valida campos y prepara un resumen copiable; no envia correos ni solicitudes a un servidor. El borrador se conserva en `sessionStorage` mientras la pestaña permanezca abierta, cuando el navegador lo permite. No introducir informacion sensible en la demostracion.
+El formulario valida campos y prepara un resumen copiable o compartible por WhatsApp; el usuario confirma el envío en WhatsApp. No envía solicitudes automáticamente a un servidor. El borrador se conserva en `sessionStorage` mientras la pestaña permanezca abierta, cuando el navegador lo permite. No introducir informacion sensible en la demostracion.
 
-Mateo utiliza respuestas locales y una guia de tres pasos: servicio, ubicacion y alcance. El resumen puede pasar al formulario de contacto. Antes de habilitar envios reales, confirmar los canales oficiales e integrar un backend con validacion del lado del servidor.
+Mateo utiliza respuestas locales y una guia de tres pasos: servicio, ubicacion y alcance. El resumen puede pasar al formulario de contacto. El envío final se realiza manualmente en WhatsApp.
 
 La navegacion, el chat y los detalles de proyecto admiten teclado y Escape. Las 16 especialidades de Quienes somos usan elementos HTML `details`, sin dependencias.
 

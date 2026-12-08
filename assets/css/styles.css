@@ -4239,3 +4239,25 @@ body.chat-open .back-to-top {
     transform: none;
   }
 }
+
+/* Corporate refinement: strong contrast, clear hierarchy, restrained surfaces. */
+:root {
+ --color-navy:#071c2c; --color-navy-2:#10364a;
+ --color-blue:#176185; --color-teal:#126a57; --color-cyan:#56bb9b;
+ --gradient-action:linear-gradient(115deg,#155b49,#0c493c);
+ --gradient-action-hover:linear-gradient(115deg,#104c3d,#07382f);
+ --gradient-brand:linear-gradient(135deg,#17485b,#158064);
+ --gradient-night:linear-gradient(135deg,#091d2c,#15384b 65%,#145343);
+ --gradient-hero:linear-gradient(105deg,rgba(5,22,32,.96),rgba(7,28,42,.81) 50%,rgba(7,28,42,.27));
+ --radius:6px;
+}
+.hero h1 { letter-spacing:-.035em; line-height:1.02; }
+.hero .hero-content > .hero-slogan { font-weight:650; letter-spacing:-.025em; }
+.section-kicker { letter-spacing:.13em; }
+.section-heading h2, .page-hero h1 { letter-spacing:-.035em; }
+.business-contact { display:inline-flex; align-items:center; gap:.35rem; font-weight:650; text-underline-offset:4px; overflow-wrap:anywhere; }
+.contact-panel .business-contact { color:#155b49; }
+.site-footer .business-contact { color:#c1efdb; }
+.query-preview .btn { min-height:44px; }
+.query-preview .btn-secondary { color:#15384b; background:#fff; border:1px solid #9fb7c6; }
+@media(max-width:680px){ .hero .hero-content > .hero-slogan {line-height:1.28;} .query-preview .btn {width:100%;} }

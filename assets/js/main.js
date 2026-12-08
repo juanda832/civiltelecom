@@ -486,6 +486,7 @@ function initContactForm() {
   const status = form.querySelector("[data-form-status]");
   const preview = form.querySelector("[data-query-preview]");
   const output = form.querySelector("[data-query-text]");
+  const whatsapp = form.querySelector("[data-whatsapp-query]");
   const clearPrompt = form.querySelector("[data-clear-confirm]");
   const clearButton = form.querySelector("[data-clear-draft]");
   const cancelClear = form.querySelector("[data-cancel-clear]");
@@ -585,7 +586,8 @@ function initContactForm() {
         `Plazo previsto: ${form.elements.timeline.value.trim() || "Por definir"}`, "", values.message
       ].join("\n");
       preview.hidden = false;
-      status.textContent = "Consulta preparada. No se ha enviado; los canales oficiales están por confirmar.";
+      if (whatsapp) whatsapp.href = "https://wa.me/59165607792?text=" + encodeURIComponent(output.value);
+      status.textContent = "Consulta preparada. Revisa el resumen y abre WhatsApp para enviarla.";
       output.focus();
     } else {
       status.textContent = "Revisa los campos indicados para preparar tu consulta.";
@@ -628,7 +630,7 @@ function initChatbot() {
   const chatbot = document.querySelector("[data-chatbot]");
   if (!chatbot) return;
 
-  const assistantName = "Mateo IA";
+  const assistantName = "Mateo";
   const assistantAvatar = "assets/images/asistente-ia-civiltelecom.jpg?v=3";
   const toggle = chatbot.querySelector("[data-chatbot-toggle]");
   const panel = chatbot.querySelector(".chatbot-panel");
@@ -860,15 +862,15 @@ function getChatbotAnswer(question) {
     return "Estamos disponibles para evaluar proyectos en los nueve departamentos de Bolivia. La movilización se define según alcance, accesos, cronograma y disponibilidad del equipo.";
   }
   if (/contacto|telefono|correo/.test(text)) {
-    return "Los canales oficiales de contacto están por confirmar. Puedes preparar y copiar tu consulta en la página Contacto. El asistente no envía mensajes al equipo.";
+    return "Puedes preparar tu requerimiento en Contacto y abrir WhatsApp para enviarlo a la empresa. El asistente no envía mensajes automáticamente.";
   }
 
   if (text.includes("mateo") || text.includes("nombre") || text.includes("quien eres") || text.includes("quien sos")) {
-    return "Soy Mateo IA, el asistente técnico-comercial demo de CIVILTELECOM. Mi función es ayudarte a convertir una idea o necesidad en una solicitud clara: servicio, ubicación, alcance, urgencia, evidencia disponible y datos de contacto.";
+    return "Soy Mateo, el asistente técnico-comercial de CIVILTELECOM. Mi función es ayudarte a convertir una idea o necesidad en una solicitud clara: servicio, ubicación, alcance, urgencia, evidencia disponible y datos de contacto.";
   }
 
   if (text.includes("horario")) {
-    return "El horario oficial de atención está por confirmar. Puedes preparar tu requerimiento técnico en Contacto para compartirlo cuando esté disponible el canal oficial.";
+    return "El horario de atención está por confirmar. Puedes consultar directamente por WhatsApp desde Contacto.";
   }
 
   if (text.includes("mensaje") || text.includes("redactar") || text.includes("armar")) {
@@ -904,14 +906,14 @@ function getChatbotAnswer(question) {
   }
 
   if (text.includes("ubicacion") || text.includes("direccion") || text.includes("donde") || text.includes("la paz")) {
-    return "La sede está en La Paz, Bolivia. La dirección exacta está por confirmar; tenemos disponibilidad para evaluar proyectos en todo el país.";
+    return "Atendemos requerimientos desde La Paz, Bolivia, con disponibilidad para evaluar proyectos en todo el país.";
   }
 
   if (text.includes("experiencia") || text.includes("anos") || text.includes("trayectoria")) {
     return "CIVILTELECOM S.R.L. fue creada en 2015 y cuenta con más de una década de trayectoria en obras civiles y telecomunicaciones.";
   }
 
-  return "Soy Mateo IA. Puedo ayudarte a preparar una solicitud técnica, pedir datos para cotización, explicar servicios de fibra óptica, antenas, obra civil, cobertura nacional, ENTEL, entregables y el proyecto Roboré - San José de Chiquitos.";
+  return "Soy Mateo. Puedo ayudarte a preparar una solicitud técnica, pedir datos para cotización, explicar servicios de fibra óptica, antenas, obra civil, cobertura nacional, ENTEL, entregables y el proyecto Roboré - San José de Chiquitos.";
 }
 
 function normalizeText(value) {
