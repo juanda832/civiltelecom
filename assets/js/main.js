@@ -505,7 +505,7 @@ function initContactForm() {
       if (typeof saved[key] === "string") form.elements[key].value = saved[key];
     });
   } catch { /* The form also works when browser storage is unavailable. */ }
-  if (["civil", "fibra", "antenas", "mantenimiento"].includes(selectedService)) {
+  if (["civil", "fibra", "antenas", "mantenimiento", "gestion"].includes(selectedService)) {
     form.elements.service.value = selectedService;
     saveDraft();
     // Consume the incoming choice once; reloading must not overwrite later edits.
