@@ -53,7 +53,7 @@ function initSite() {
     });
     document.querySelector(".navbar").addEventListener("focusout", () => {
       requestAnimationFrame(() => {
-        if (!document.activeElement.closest(".navbar")) setMenuOpen(false);
+        if (!document.activeElement?.closest(".navbar")) setMenuOpen(false);
       });
     });
   }
@@ -261,6 +261,15 @@ function initServiceFilters() {
   const controls = document.querySelectorAll("[data-service-filter]");
   const cards = document.querySelectorAll("[data-service-category]");
   if (!controls.length || !cards.length) return;
+  const status = document.querySelector("[data-service-status]");
+  const group = controls[0].closest(".filter-controls");
+  if (group) group.hidden = false;
+  const announce = (count) => {
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = count + (count === 1 ? " servicio disponible" : " servicios disponibles");
+  };
+  announce(cards.length);
 
   controls.forEach((control) => {
     control.setAttribute("aria-pressed", String(control.classList.contains("is-active")));
@@ -274,10 +283,14 @@ function initServiceFilters() {
         button.setAttribute("aria-pressed", String(isActive));
       });
 
+      let count = 0;
       cards.forEach((card) => {
         const shouldShow = filter === "all" || card.dataset.serviceCategory === filter;
+        card.hidden = !shouldShow;
         card.classList.toggle("is-hidden", !shouldShow);
+        if (shouldShow) count++;
       });
+      announce(count);
     });
   });
 }

@@ -30,3 +30,9 @@ El historial de Git conserva las versiones anteriores y las funciones de demostr
 ## Cobertura nacional y fotografía editorial
 
 Seis nuevas imágenes ilustrativas integradas y optimizadas en tres tamaños cada una. La portada y la sección de cobertura comunican ejecución de proyectos en toda Bolivia; el listado de departamentos representa el alcance comercial, no un inventario de obras ejecutadas por departamento.
+
+## Consultas y accesibilidad
+
+El formulario explica el almacenamiento de borradores por sesión y el traslado de datos a WhatsApp. Los filtros de servicios se activan solo con JavaScript y anuncian el número de resultados. La página de contacto incluye preguntas frecuentes y privacidad; la portada declara datos estructurados de organización. Las pruebas verifican dimensiones y variantes responsive de imágenes.
+
+Prueba opcional de navegador: instala Playwright en un entorno de desarrollo, ejecuta el servidor local y luego `node tests/browser-qa.cjs`. Variables opcionales: `PLAYWRIGHT_MODULE`, `CHROME_EXECUTABLE`, `TEST_BASE_URL`. La prueba utiliza datos ficticios y no envía mensajes.

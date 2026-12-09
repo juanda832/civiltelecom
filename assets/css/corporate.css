@@ -33,3 +33,17 @@
 .page-hero{background:#eef2ef}
 .page-hero figure img{aspect-ratio:16/10;object-position:center}
 @media(max-width:680px){.hero-grid{min-height:680px;align-items:flex-start;padding-top:3rem;padding-bottom:12rem}.hero-content{max-width:100%}.hero h1{font-size:clamp(2.8rem,10vw,4.1rem)}.hero::after{background:linear-gradient(180deg,#051b23f5 0%,#051b23e6 45%,#051b2370 74%,#051b2338 100%)}.hero-visual img{object-position:71% center}.hero-proof{margin-top:1.4rem}.hero-visual figcaption{font-size:.62rem;bottom:.5rem}.national-grid{grid-template-columns:1fr}.national .lead{font-size:1rem}}
+
+/* Commercial information and accessible progressive enhancement. */
+.filter-status{margin:-.65rem 0 1.25rem;font-size:.875rem;color:var(--muted)}
+.footer-privacy{text-decoration:underline;text-underline-offset:3px}
+.privacy-note{font-size:.86rem;background:var(--paper);border-left:3px solid var(--green);padding:.85rem 1rem;border-radius:3px}
+.privacy-note a{color:var(--green);text-decoration:underline}
+.information-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.information-grid h2{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1rem}
+.information-grid p:not(.eyebrow){margin:.8rem 0;max-width:65ch}
+.faq details{border-top:1px solid var(--line);padding:.8rem 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding:.5rem .1rem;color:var(--ink)}
+.faq summary:focus-visible{outline:3px solid #b7832e;outline-offset:3px}
+@media(max-width:680px){.information-grid{grid-template-columns:1fr}}

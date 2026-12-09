@@ -32,6 +32,10 @@ class Page(HTMLParser):
             self.h1_count += 1
         if tag == "img":
             assert "alt" in attrs, f"{self.filename}: image without alt"
+            assert attrs.get("width") and attrs.get("height"), f"{self.filename}: image without dimensions"
+        for candidate in attrs.get("srcset", "").split(","):
+            if candidate.strip():
+                self.references.append(candidate.strip().split()[0])
         if tag == "html":
             assert attrs.get("lang") == "es", f"{self.filename}: missing Spanish lang"
         if tag == "a":
@@ -65,7 +69,7 @@ def check(base_url=None):
             request = Request(urljoin(base_url.rstrip("/") + "/", resource), method="HEAD")
             with urlopen(request, timeout=10) as response:
                 assert response.status == 200, f"HTTP {response.status}: {resource}"
-    print(f"OK: {len(pages)} pages, anchors, IDs, image descriptions, and {len(resources)} local resources.")
+    print(f"OK: {len(pages)} pages, anchors, IDs, image descriptions, dimensions, responsive sources, and {len(resources)} local resources.")
     if base_url:
         print("OK: all local resources returned HTTP 200.")
 
