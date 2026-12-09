@@ -26,3 +26,7 @@ python3 tests/check_site.py
 ```
 
 El historial de Git conserva las versiones anteriores y las funciones de demostración retiradas durante el rediseño.
+
+## Cobertura nacional y fotografía editorial
+
+Seis nuevas imágenes ilustrativas integradas y optimizadas en tres tamaños cada una. La portada y la sección de cobertura comunican ejecución de proyectos en toda Bolivia; el listado de departamentos representa el alcance comercial, no un inventario de obras ejecutadas por departamento.

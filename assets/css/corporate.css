@@ -5,3 +5,31 @@
 @media(max-width:350px){.utility .container{gap:.3rem}.utility{font-size:.6rem}.brand small{font-size:.46rem}.brand-mark{width:35px;height:35px}.brand{gap:.45rem}.hero h1{font-size:2.8rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media(max-width:680px){.hero{padding-block:2rem}.hero h1{font-size:clamp(2.85rem,10.6vw,4rem)}.hero .eyebrow{margin-bottom:.8rem}.hero .lead{margin:1rem 0 1.25rem}.hero-visual img{object-position:65% 58%;aspect-ratio:16/10}.hero-proof{margin-top:1rem}.hero-grid{gap:1.35rem}}
+
+/* National infrastructure edition. Distinct image-led hero; responsive layout. */
+.hero{background:#0c252c;padding:0;position:relative;isolation:isolate;color:#fff;overflow:hidden}
+.hero-grid{display:flex;min-height:clamp(610px,78svh,790px);align-items:center;padding-block:clamp(3.5rem,7vw,6rem);position:static}
+.hero-content{max-width:650px;position:relative;z-index:2}
+.hero h1{font-size:clamp(3rem,5.9vw,5.6rem);line-height:1.02;letter-spacing:-.055em;color:#fff}
+.hero .eyebrow{color:#b5e2d1}
+.hero .lead{color:#e0edeb;max-width:53ch}
+.hero .btn-primary{background:#d0ebdc;color:#16392e}
+.hero .btn-primary:hover{background:#b6ddc8}
+.hero .btn-secondary{color:#fff;border-color:#cfebdf90}
+.hero .btn-secondary:hover{background:#ffffff1a}
+.hero-proof{color:#e0edeb;border-color:#c9e5dc55}
+.hero-visual{position:absolute;inset:0;z-index:0;margin:0}
+.hero-visual img{height:100%;width:100%;aspect-ratio:auto;object-fit:cover;object-position:center;border-radius:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,20,27,.96) 0%,rgba(4,20,27,.82) 40%,rgba(4,20,27,.28) 70%,rgba(4,20,27,.09) 100%);pointer-events:none;z-index:1}
+.hero-visual figcaption{position:absolute;right:1.2rem;bottom:1rem;padding:.35rem .55rem;color:white;background:#102b35cc;border-radius:3px;z-index:3}
+.national{background:#102b35;color:#fff}
+.national-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.national .eyebrow{color:#a9d8c9}
+.national .lead,.national figcaption{color:#d5e5e3}
+.national figure img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:6px}
+.departments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1.3rem 0 1.7rem}
+.departments span{color:#e1eee9;border-top:1px solid #ffffff40;padding:.65rem .2rem;font-size:.9rem}
+.national .btn-primary{background:#d0ebdc;color:#16392e}
+.page-hero{background:#eef2ef}
+.page-hero figure img{aspect-ratio:16/10;object-position:center}
+@media(max-width:680px){.hero-grid{min-height:680px;align-items:flex-start;padding-top:3rem;padding-bottom:12rem}.hero-content{max-width:100%}.hero h1{font-size:clamp(2.8rem,10vw,4.1rem)}.hero::after{background:linear-gradient(180deg,#051b23f5 0%,#051b23e6 45%,#051b2370 74%,#051b2338 100%)}.hero-visual img{object-position:71% center}.hero-proof{margin-top:1.4rem}.hero-visual figcaption{font-size:.62rem;bottom:.5rem}.national-grid{grid-template-columns:1fr}.national .lead{font-size:1rem}}
