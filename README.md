@@ -36,3 +36,7 @@ Seis nuevas imágenes ilustrativas integradas y optimizadas en tres tamaños cad
 El formulario explica el almacenamiento de borradores por sesión y el traslado de datos a WhatsApp. Los filtros de servicios se activan solo con JavaScript y anuncian el número de resultados. La página de contacto incluye preguntas frecuentes y privacidad; la portada declara datos estructurados de organización. Las pruebas verifican dimensiones y variantes responsive de imágenes.
 
 Prueba opcional de navegador: instala Playwright en un entorno de desarrollo, ejecuta el servidor local y luego `node tests/browser-qa.cjs`. Variables opcionales: `PLAYWRIGHT_MODULE`, `CHROME_EXECUTABLE`, `TEST_BASE_URL`. La prueba utiliza datos ficticios y no envía mensajes.
+
+## Ampliación visual
+
+Seis nuevas escenas generadas con IA, identificadas como ilustrativas, con 15 archivos WebP optimizados. La cifra de más de 2.000 obras ejecutadas fue proporcionada por el responsable del sitio; no sustituye documentación de respaldo.
