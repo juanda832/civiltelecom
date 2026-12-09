@@ -47,3 +47,21 @@
 .faq summary{cursor:pointer;font-weight:650;min-height:44px;display:list-item;padding:.5rem .1rem;color:var(--ink)}
 .faq summary:focus-visible{outline:3px solid #b7832e;outline-offset:3px}
 @media(max-width:680px){.information-grid{grid-template-columns:1fr}}
+
+/* Technical scope and procurement information. */
+.service-scope{border-top:1px solid var(--line);font-size:.88rem}
+.service-scope summary{min-height:44px;padding:.55rem 0;font-weight:680;cursor:pointer;color:var(--ink)}
+.service-scope summary:focus-visible{outline:3px solid #b7832e;outline-offset:3px}
+.service-scope ul{margin:.2rem 0 .7rem;padding-left:1.2rem;color:var(--muted)}
+.service-scope li{margin:.35rem 0}
+.service-scope p{font-size:.8rem;margin-bottom:.65rem}
+.procurement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.procurement-grid article{padding:1.4rem;background:white;border:1px solid var(--line);border-radius:var(--radius)}
+.procurement-grid h3{margin:.65rem 0}
+.procurement-grid p{font-size:.95rem}
+.procurement-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;margin-top:1.5rem}
+.procurement-actions .text-link{border:0;padding:0}
+.service-guide{background:var(--paper);border-left:3px solid var(--green);padding:.85rem 1rem;border-radius:4px}
+.service-guide h3{font-size:1rem;letter-spacing:0;margin:0 0 .45rem}
+.service-guide p{font-size:.88rem;margin:0}
+@media(max-width:680px){.procurement-grid{grid-template-columns:1fr}.procurement-actions .btn{width:100%}}

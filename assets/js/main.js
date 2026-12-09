@@ -526,6 +526,31 @@ function initContactForm() {
     url.searchParams.delete("servicio");
     try { window.history.replaceState(null, "", url.href); } catch { /* Some file previews restrict history. */ }
   }
+  const guide = form.querySelector("[data-service-guide]");
+  const guides = {
+    civil: "Incluye tipo de terreno, longitud de canalización, cámaras o bases, planos, permisos y condiciones de acceso.",
+    fibra: "Incluye puntos de inicio y fin, distancia aproximada, tendido aéreo o subterráneo, empalmes y pruebas requeridas.",
+    antenas: "Incluye ubicación del sitio, tipo y altura de estructura, equipos previstos, acceso y ventana de intervención.",
+    mantenimiento: "Describe la incidencia, infraestructura afectada, prioridad, antecedentes y condiciones de acceso.",
+    gestion: "Indica las ubicaciones, objetivo de relevamiento o supervisión, documentación disponible y entregables esperados."
+  };
+  const updateGuide = () => {
+    if (guide) guide.textContent = guides[form.elements.service.value] || "Describe el objetivo, la ubicación y el alcance aproximado. Indica los plazos y los documentos disponibles.";
+  };
+  updateGuide();
+  form.elements.service.addEventListener("change", updateGuide);
+  form.querySelector("[data-download-query]")?.addEventListener("click", () => {
+    if (preview.hidden || !output.value) return;
+    const url = URL.createObjectURL(new Blob([output.value], {type: "text/plain;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "requerimiento-civiltelecom.txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = "Resumen preparado para descargar. No se ha enviado ninguna consulta.";
+  });
   form.querySelector('button[type="submit"]').disabled = false;
   const updateDraft = () => {
     clearPrompt.hidden = true;
@@ -564,6 +589,7 @@ function initContactForm() {
   });
   form.querySelector("[data-confirm-clear]").addEventListener("click", () => {
     form.reset();
+    updateGuide();
     submitted = false;
     clearPrompt.hidden = true;
     clearButton.setAttribute("aria-expanded", "false");
