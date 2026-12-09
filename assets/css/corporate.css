@@ -65,3 +65,13 @@
 .service-guide h3{font-size:1rem;letter-spacing:0;margin:0 0 .45rem}
 .service-guide p{font-size:.88rem;margin:0}
 @media(max-width:680px){.procurement-grid{grid-template-columns:1fr}.procurement-actions .btn{width:100%}}
+
+/* Restrained corporate typography and compact procurement strip. */
+.contract-strip .container{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.contract-strip h2{font-size:clamp(1.6rem,2.8vw,2.4rem);margin-bottom:.65rem}
+.contract-strip p{max-width:70ch}
+.contract-strip .btn{flex-shrink:0}
+.hero h1{font-size:clamp(2.8rem,5.1vw,4.8rem);letter-spacing:-.035em}
+.service-card figcaption{font-size:.67rem;line-height:1.35;max-width:calc(100% - 1rem)}
+@media(max-width:680px){.hero h1{font-size:clamp(2.2rem,8.3vw,3.4rem)}.contract-strip .container{align-items:stretch;flex-direction:column;gap:1.2rem}}
+@media(max-width:680px){.page-hero h1,.contact-hero h1{font-size:clamp(1.95rem,7.3vw,3rem);overflow-wrap:anywhere}.hero h1{overflow-wrap:anywhere}.page-hero-grid>*,.hero-content{min-width:0}}
